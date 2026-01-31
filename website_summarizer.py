@@ -1,4 +1,5 @@
 import requests
+import sys
 from bs4 import BeautifulSoup
 from IPython.display import Markdown, display
 import ollama
@@ -25,6 +26,13 @@ class Website:
             irrelevant.decompose()
         self.text = soup.body.get_text(separator="\n", strip=True)
 
-web = Website("https://anthropic.com")
+if len(sys.argv) > 1:
+    url = sys.argv[1]
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+else:
+    url = "https://anthropic.com"
+
+web = Website(url)
 print(web.title)
 print(web.text)
